@@ -1,3 +1,4 @@
+
 name: Update holidays and publish
 on:
   push:
@@ -19,7 +20,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Update official holidays
         run: python3 scripts/update_holidays.py
       - name: Save changes
@@ -28,10 +29,10 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add holidays.json
           if ! git diff --cached --quiet; then git commit -m 'Update official holidays'; git push; fi
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - run: mkdir public && cp index.html holidays.json public/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: public
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deploy
